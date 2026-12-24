@@ -48,7 +48,7 @@ class GlobalExceptionHandlerTest {
     @DisplayName("없는 정적 리소스를 요청하면 500 이 아니라 404 로 응답한다")
     void handleNoResourceFoundException() {
         ResponseEntity<ApiResponse<Void>> response = handler.handleNoResourceFoundException(
-                new NoResourceFoundException(HttpMethod.GET, "docs/none.html"));
+                new NoResourceFoundException(HttpMethod.GET, "/docs/none.html", "docs/none.html"));
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
         assertThat(response.getBody().getMessage()).contains("GET /docs/none.html");

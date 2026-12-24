@@ -56,6 +56,8 @@ public class Recurrence extends BaseEntity {
     @Column(nullable = false, length = 10)
     private EndType endType;
 
+    // 운영 DB 컬럼이 TIME(6) 이다
+    @Column(secondPrecision = 6)
     private LocalTime notificationTime;
 
     @Column(nullable = false, columnDefinition = "TINYINT(1) DEFAULT 0")
