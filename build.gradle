@@ -21,6 +21,11 @@ repositories {
 // Boot 4.1.4 가 관리하는 1.62.0 에 보안 권고(GHSA-ccrj-gw8r-854m)가 있다. Boot 를 올릴 때 더 낮아지지 않는지 확인하고 지운다
 ext['opentelemetry.version'] = '1.69.1'
 
+// Boot 4.1.4 가 관리하는 버전보다 최신인 보안 수정 버전을 쓴다. jackson-bom 은 Jackson 3, jackson-2-bom 은 jjwt 가 쓰는 Jackson 2 다
+ext['jackson-bom.version'] = '3.1.10'
+ext['jackson-2-bom.version'] = '2.21.10'
+ext['httpclient5.version'] = '5.6.6'
+
 configurations {
 	asciidoctorExt
 	compileOnly {
