@@ -13,6 +13,10 @@ spring:
     baseline-on-migrate: true
     baseline-version: 1
 
+  # Jackson 3 은 null 을 원시 타입에 넣으면 거부하는 등 기본값이 달라, 배포된 앱과 맞추려고 Jackson 2 기본값을 유지한다
+  jackson:
+    use-jackson2-defaults: true
+
   data:
     redis:
       host: ${REDIS_HOST:localhost}

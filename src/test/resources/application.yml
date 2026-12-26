@@ -22,6 +22,9 @@ spring:
         show_sql: false
     open-in-view: false
 
+  jackson:
+    use-jackson2-defaults: true
+
   data:
     redis:
       host: localhost

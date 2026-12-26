@@ -9,7 +9,7 @@ import basakan.fryday.common.security.JwtAuthenticationFilter;
 import basakan.fryday.common.security.UserActivityFilter;
 import basakan.fryday.repository.admin.AdminAccountRepository;
 import basakan.fryday.service.user.UserActivityRecorder;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import jakarta.servlet.DispatcherType;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;

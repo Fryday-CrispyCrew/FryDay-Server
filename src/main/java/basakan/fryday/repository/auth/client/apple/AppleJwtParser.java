@@ -1,8 +1,8 @@
 package basakan.fryday.repository.auth.client.apple;
 
 import basakan.fryday.common.exception.auth.InvalidProviderTokenException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import lombok.RequiredArgsConstructor;
@@ -29,7 +29,7 @@ public class AppleJwtParser {
 
             String header = new String(Base64.getUrlDecoder().decode(parts[0]));
             JsonNode jsonNode = objectMapper.readTree(header);
-            String kid = jsonNode.get("kid").asText();
+            String kid = jsonNode.get("kid").asString();
 
             if (kid == null || kid.isEmpty()) {
                 throw new InvalidProviderTokenException();
